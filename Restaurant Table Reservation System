@@ -1,0 +1,56 @@
+print("Restaurant Table Reservation System")
+class Table:
+    def __init__(self,table_no,capacity):
+        self.table_no = table_no
+        self.capacity = capacity
+        self.is_avaliable = True
+    def book_table(self):
+        if self.is_avaliable:
+            self.is_avaliable = False
+            print(f"Table {self.table_no} booked!")
+        else:
+            print(f"Table {self.table_no} is already booked.")
+    
+    def cancel_table(self):
+        if not self.is_avaliable:
+            self.is_available = True
+            print(f"Table {self.table_no} is now available again.")
+        else:
+            print(f"Table {self.table_no} is already available.")
+
+class Restaurant:
+    def __init__(self):
+        self.tables = []
+    
+    def add_table(self, table):
+        self.tables.append(table) 
+
+    def show_available_tables(self):
+        print("\nAvailable Tables:")
+        found = False
+        for table in self.tables:
+            if table.is_avaliable:
+                print(f"Table {table.table_no} (Capacity: {table.capacity})")
+                found = True
+        if not found:
+            print("No tables are available right now.")
+    
+    def book_table(self, table_no):
+        for table in self.tables:
+            if table.table_no == table_no:
+                table.book_table()
+                return
+        print("Table not found!")
+       
+        
+r = Restaurant()
+r.add_table(Table(1, 2))
+r.add_table(Table(2, 4))
+r.add_table(Table(3, 6))
+
+r.show_available_tables()
+r.book_table(1)
+r.show_available_tables()
+r.tables[1].cancel_table()
+r.show_available_tables()
+    
